@@ -1,5 +1,28 @@
 # 📺 genmagyartvm3u  
 
+> [!IMPORTANT]
+> **This project is retired and no longer maintained.** It has been merged into
+> **[MagyarTV](https://github.com/t3knoid/MagyarTV)**.
+>
+> MagyarTV now builds the M3U playlist that this Django view used to generate:
+> `/m3u` here became `/playlist.m3u` there, produced by `playlist.py`. The
+> mediaklikk.hu scraper is now `sources/mediaklikk.py`, with the channels listed
+> in `channels.yaml`. To see how each part of this project carried over, read
+> [What came from the old projects](https://github.com/t3knoid/MagyarTV/blob/master/docs/architecture.md#what-came-from-the-old-projects)
+> in MagyarTV's architecture guide.
+>
+> **Channel discovery, planned here but never built, now exists in MagyarTV.**
+> `magyartv discover <url>` takes either a web page with a player or a stream URL.
+> It finds the HLS stream, checks that it actually plays (qualities, live
+> segments, speed), and notices if the channel is already in your list. With
+> `--add` it appends a ready-made `channels.yaml` entry, which can include a
+> name, number, logo and category. See
+> [Adding a channel with `magyartv discover`](https://github.com/t3knoid/MagyarTV/blob/master/docs/sources.md#adding-a-channel-with-magyartv-discover).
+>
+> To switch, run MagyarTV and change your IPTV client's playlist URL from
+> `http://<host>/m3u` to `http://<host>:8000/playlist.m3u`.
+>
+
 ### _Hungarian TV M3U Generator (Django-based scraper)_
 
 `genmagyartvm3u` is a lightweight Django application that scrapes live Hungarian TV stream metadata from **mediaklikk.hu** and exposes it as an **M3U playlist**. The generated playlist can be consumed by IPTV clients such as **Kodi’s PVR IPTV Simple Client**, VLC, or any M3U‑compatible player. Originally built for Heroku, the project can now be deployed on any container‑friendly platform or run locally with minimal setup.
